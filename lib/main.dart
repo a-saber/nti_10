@@ -22,17 +22,45 @@ class MyApp extends StatelessWidget {
             Icon(Icons.check)
           ],
         ),
-        body: Center(child: Text("Hello World", style: TextStyle(
-          color: Colors.blue,
-          fontSize: 25,
-          fontWeight: FontWeight.w900,
-          letterSpacing: 2,
-          wordSpacing: 2,
-          decoration: TextDecoration.underline,
-          decorationStyle: TextDecorationStyle.wavy,
-          decorationThickness: 4,
-          decorationColor: Colors.red,
-        ),)),
+        body: Center(
+          child: Column(
+            children: [
+              SizedBox(height: 100,),
+              Center(
+                child: Container(
+                  height: 100,
+                  width: 100,
+                  decoration: BoxDecoration(
+                    // color: Colors.blue,
+                    borderRadius: BorderRadius.circular(10),
+                    gradient: LinearGradient(
+                      begin : Alignment.topCenter,
+                      end : Alignment.bottomCenter,
+                      colors: [
+                      Colors.blue,
+                      Colors.blue,
+                      Colors.red
+                    ]),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey,
+                        blurRadius: 5,
+                         spreadRadius: 8
+                      )
+                    ],
+                    border: Border.all(
+                      color: Colors.black,
+                      width: 4
+                    )
+                    // shape: BoxShape.circle
+                  ),
+                  alignment: Alignment.topLeft,
+                  child: Icon(Icons.favorite),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
