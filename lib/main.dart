@@ -23,45 +23,56 @@ class MyApp extends StatelessWidget {
           ],
         ),
         body: Center(
-          child: Column(
-            children: [
-              SizedBox(height: 100,),
-              Center(
-                child: Container(
-                  height: 100,
-                  width: 100,
-                  decoration: BoxDecoration(
-                    // color: Colors.blue,
-                    borderRadius: BorderRadius.circular(10),
-                    gradient: LinearGradient(
-                      begin : Alignment.topCenter,
-                      end : Alignment.bottomCenter,
-                      colors: [
-                      Colors.blue,
-                      Colors.blue,
-                      Colors.red
-                    ]),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.grey,
-                        blurRadius: 5,
-                         spreadRadius: 8
-                      )
-                    ],
-                    border: Border.all(
-                      color: Colors.black,
-                      width: 4
-                    )
-                    // shape: BoxShape.circle
-                  ),
-                  alignment: Alignment.topLeft,
-                  child: Icon(Icons.favorite),
-                ),
-              ),
-            ],
-          ),
+          child: ListView.builder(
+            itemBuilder: (context, index){
+              return CustomWidget();
+            },
+            itemCount: 50,
+            ),
         ),
       ),
     );
+  }
+}
+
+class CustomWidget extends StatelessWidget {
+  const CustomWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: Colors.red
+                ),
+                borderRadius: BorderRadius.circular(15)
+              ),
+              margin: EdgeInsets.all(15),
+              padding: EdgeInsets.all(15),
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 25,
+                    backgroundColor: Colors.amber,
+                  ),
+                  SizedBox(width: 20,),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text("Hi"),
+                        Text("username @ gmail . com username @ gmail.com", textAlign: TextAlign.start,
+                        maxLines: 1, overflow: TextOverflow.fade,),
+                      ],
+                    ),
+                  ),
+                  // Spacer(),
+              
+                  Icon(Icons.favorite)
+                ],
+              ),
+             
+             );
   }
 }
