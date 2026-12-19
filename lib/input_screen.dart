@@ -112,7 +112,28 @@ class InputScreen extends StatelessWidget {
             ),
             SizedBox(height: 20,),
             
-            CustomCheckBox()
+            CustomCheckBox(),
+            ElevatedButton(
+              onPressed: (){}, 
+              child: Text('Button 01'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.blue,
+                foregroundColor: Colors.white,
+                elevation: 5,
+                shadowColor: Colors.blue,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadiusGeometry.circular(20)
+                )
+                // disabledBackgroundColor: Colors.grey
+              ),
+            ),
+
+            TextButton(onPressed: (){}, child: Text('Button 2'),
+            style: TextButton.styleFrom(
+              
+            ),
+            ),
+            IconButton(onPressed: (){}, icon: Icon(Icons.search))
             
             
             ],
