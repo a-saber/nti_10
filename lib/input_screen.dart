@@ -109,8 +109,10 @@ class InputScreen extends StatelessWidget {
                   
                 ),
              
-            )
+            ),
+            SizedBox(height: 20,),
             
+            CustomCheckBox()
             
             
             ],
@@ -119,4 +121,31 @@ class InputScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+class CustomCheckBox extends StatefulWidget {
+  @override
+  State<StatefulWidget> createState() {
+    return CustomCheckBoxState();
+  }
+
+}
+class CustomCheckBoxState extends State<StatefulWidget> {
+  bool checkBox = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return CheckboxListTile(
+              value: checkBox, 
+              onChanged: (value){
+                setState(() {
+                  checkBox = value??false;
+                });
+                print(value);
+              },
+              title: Text('Terms & Conditions'),
+              subtitle: Text('I have read & accept'),
+            );
+  }
+  
 }
