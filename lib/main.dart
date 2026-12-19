@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'image_screen.dart';
 import 'input_screen.dart';
 import 'scroll_screen.dart';
 
@@ -12,8 +13,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context){
     return MaterialApp(
+      theme: ThemeData(
+        fontFamily: 'Lexend_Deca'
+      ),
       debugShowCheckedModeBanner: false,
-      home: InputScreen()
+      home: ImageScreen()
     );
   }
 }
