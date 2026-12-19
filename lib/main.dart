@@ -11,6 +11,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
+        // backgroundColor: Colors.grey,
         appBar: AppBar(
           centerTitle: true,
           leading: Icon(Icons.arrow_back, color: Colors.blue,),
@@ -24,56 +25,36 @@ class MyApp extends StatelessWidget {
         ),
         body: Column(
           children: [
+            SizedBox(height: 20,),
+
+            CustomSearchBar(),
+            SizedBox(height: 20,),
+        
             SizedBox(
               height: 100,
               child: ListView.separated(
-                 scrollDirection: Axis.horizontal,
-                 separatorBuilder:  (context, index) {
-                  return SizedBox(width: 10,);
-                 },
-                itemBuilder: (context, index) {
-                  return 
-                         Column(
-                      children: [
-                        CircleAvatar(
-                          radius: 20,
-                          backgroundColor: Colors.red,
-                        ),
-                        Text('Username'),
-                      ],
-                    );
-                },
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                itemBuilder:  (context, index) => OnlineUserBuilder(), 
+                separatorBuilder: (context, index) => SizedBox(width: 10,), 
                 itemCount: 10,
+                scrollDirection: Axis.horizontal,
               ),
             ),
-            // SingleChildScrollView(
-            //   scrollDirection: Axis.horizontal,
-            //   child: Row(
-            //     children: [
-            //       for(int i=0; i<10; i++)
-            //       Column(
-            //         children: [
-            //           CircleAvatar(
-            //             radius: 20,
-            //             backgroundColor: Colors.red,
-            //           ),
-            //           Text('Username'),
-            //         ],
-            //       )
-            //     ],
-            //   ),
-            // ),
+
+            SizedBox(height: 20,),
 
             Expanded(
-              child: ListView.builder(
-                itemBuilder: (context, index){
-                  return CustomWidget();
-                },
-                itemCount: 50,
-                ),
-            ),
-
-
+              child: ListView.separated(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                itemBuilder: (context, index)=> UserChatBuilder(), 
+                separatorBuilder: (context, index)=> SizedBox(height: 10,), 
+                itemCount: 20
+              ),
+            )
+        
+        
+            
+        
           ],
         ),
       ),
@@ -81,44 +62,117 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class CustomWidget extends StatelessWidget {
-  const CustomWidget({super.key});
+class UserChatBuilder extends StatelessWidget {
+  const UserChatBuilder({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Row(
+      children: [
+         CircleAvatar(
+          radius: 25,
+          backgroundImage: NetworkImage("https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/b9cd58102281863.5f32ee45da5ef.png"),
+          
+        ),
+        SizedBox(width: 20,),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('User Name'),
+              Text('your message shows here', style: TextStyle(
+                fontSize: 12,
+                color: Colors.grey
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              ),
+              
+          
+            ],
+          ),
+        )
+      ],
+    );
+  }
+}
+
+class OnlineUserBuilder extends StatelessWidget {
+  const OnlineUserBuilder({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        CircleAvatar(
+          radius: 25,
+          backgroundImage: NetworkImage("https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/b9cd58102281863.5f32ee45da5ef.png"),
+        ),
+    
+        SizedBox(height: 5,),
+        Text('User name')
+      ],
+    );
+  }
+}
+
+class CustomSearchBar extends StatelessWidget {
+  const CustomSearchBar({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 25,
+            backgroundImage: NetworkImage(
+              "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/b9cd58102281863.5f32ee45da5ef.png"),
+          ),
+          SizedBox(width: 20,),
+          Expanded(
+            child: Container(
+              padding: EdgeInsets.all(10),
               decoration: BoxDecoration(
                 border: Border.all(
-                  color: Colors.red
+                  color: Colors.grey,
                 ),
-                borderRadius: BorderRadius.circular(15)
+                borderRadius: BorderRadius.circular(20)
               ),
-              margin: EdgeInsets.all(15),
-              padding: EdgeInsets.all(15),
+            
               child: Row(
                 children: [
-                  CircleAvatar(
-                    radius: 25,
-                    backgroundColor: Colors.amber,
-                  ),
-                  SizedBox(width: 20,),
+                  Icon(Icons.search, color: Colors.grey),
+                  SizedBox(width: 10,),
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text("Hi"),
-                        Text("username @ gmail . com username @ gmail.com", textAlign: TextAlign.start,
-                        maxLines: 1, overflow: TextOverflow.fade,),
-                      ],
-                    ),
+                    child: Text('Find your friends', style: TextStyle(
+                      color: Colors.grey
+                    ),),
                   ),
-                  // Spacer(),
-              
-                  Icon(Icons.favorite)
+                  Icon(Icons.mic, color: Colors.grey)
                 ],
               ),
-             
-             );
+            ),
+          )
+      
+          // Container(
+          //   height: 150,
+          //   width: 200,
+          //   decoration: BoxDecoration(
+          //     borderRadius: BorderRadius.circular(15),
+          //     image: DecorationImage(
+          //       fit: BoxFit.cover,
+          //       image: NetworkImage("https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/b9cd58102281863.5f32ee45da5ef.png"))
+          //   ),
+          // )
+      
+          // Image.network("https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/b9cd58102281863.5f32ee45da5ef.png",
+          //   height: 100,
+          //   width: 100,
+          // )
+        ],
+      ),
+    );
   }
 }
