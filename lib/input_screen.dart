@@ -1,0 +1,67 @@
+import 'package:flutter/material.dart';
+
+class InputScreen extends StatelessWidget {
+  const InputScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Input'),),
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          children: [
+            TextFormField(
+              // enabled: false,
+              onChanged: (input){
+                // print(input);
+              },
+              onFieldSubmitted: (input){
+                print(input);
+              },
+              
+              onTap: ()async {
+                // var selectedDate = await showDatePicker(
+                //   context: context, 
+                //   firstDate: DateTime(1900, 1, 1), 
+                //   lastDate: DateTime.now()
+                //   );
+                //   print(selectedDate);
+              },
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: Colors.blueGrey,
+                hintText: "enter your email",
+                hintStyle: TextStyle(
+                  color: Colors.grey
+                ),
+                labelText: 'email',
+                prefixIcon: Icon(Icons.email),
+                suffixIcon: Icon(Icons.search),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(25),
+                  borderSide: BorderSide(
+                    color: Colors.green
+                  )
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(25),
+                  borderSide: BorderSide(
+                    color: Colors.grey
+                  )
+                ),
+                disabledBorder: UnderlineInputBorder(
+
+                ),
+                
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
