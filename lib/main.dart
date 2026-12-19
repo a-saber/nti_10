@@ -22,13 +22,59 @@ class MyApp extends StatelessWidget {
             Icon(Icons.check)
           ],
         ),
-        body: Center(
-          child: ListView.builder(
-            itemBuilder: (context, index){
-              return CustomWidget();
-            },
-            itemCount: 50,
+        body: Column(
+          children: [
+            SizedBox(
+              height: 100,
+              child: ListView.separated(
+                 scrollDirection: Axis.horizontal,
+                 separatorBuilder:  (context, index) {
+                  return SizedBox(width: 10,);
+                 },
+                itemBuilder: (context, index) {
+                  return 
+                         Column(
+                      children: [
+                        CircleAvatar(
+                          radius: 20,
+                          backgroundColor: Colors.red,
+                        ),
+                        Text('Username'),
+                      ],
+                    );
+                },
+                itemCount: 10,
+              ),
             ),
+            // SingleChildScrollView(
+            //   scrollDirection: Axis.horizontal,
+            //   child: Row(
+            //     children: [
+            //       for(int i=0; i<10; i++)
+            //       Column(
+            //         children: [
+            //           CircleAvatar(
+            //             radius: 20,
+            //             backgroundColor: Colors.red,
+            //           ),
+            //           Text('Username'),
+            //         ],
+            //       )
+            //     ],
+            //   ),
+            // ),
+
+            Expanded(
+              child: ListView.builder(
+                itemBuilder: (context, index){
+                  return CustomWidget();
+                },
+                itemCount: 50,
+                ),
+            ),
+
+
+          ],
         ),
       ),
     );
