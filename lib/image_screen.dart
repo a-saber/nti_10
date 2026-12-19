@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class ImageScreen extends StatelessWidget {
   const ImageScreen({super.key});
@@ -8,12 +9,15 @@ class ImageScreen extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.only(
-              bottomLeft: Radius.circular(20),
-              bottomRight: Radius.circular(20),
-            ),
-            child: Image.asset('assets/images/GettyImages-1315607788 3 (6).png')),
+          SvgPicture.asset('assets/images/OBJECTS012 (4).svg',
+          height: 200,
+          width: 200,),
+          // ClipRRect(
+          //   borderRadius: BorderRadius.only(
+          //     bottomLeft: Radius.circular(20),
+          //     bottomRight: Radius.circular(20),
+          //   ),
+          //   child: Image.asset('assets/images/GettyImages-1315607788 3 (6).png')),
             SizedBox(height: 20,),
             Text("There are no tasks yet, Press the button To add New Task ",
             style: TextStyle(
